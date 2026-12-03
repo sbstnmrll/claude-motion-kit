@@ -1,6 +1,44 @@
-.DS_Store
+# Dependencies and build output
 node_modules/
+dist/
+coverage/
+.vitest/
+*.tsbuildinfo
+
+# Secrets: never commit these
 .env
-.env.local
+.env.*
+!.env.example
 *.p12
+*.pfx
+*.key
+*.pem
+
+# Adobe's signing tool is downloaded by each user (see README), never redistributed
+ZXPSignCmd*
+ae-mcp/tools/
+
+# Signed bundles: only the bridge in ae-mcp/artifacts/ is versioned
+*.zxp
+!ae-mcp/artifacts/AeMcpCEP.zxp
+
+# Local runtime data and scratch work
+.ae-mcp/
 work/
+renders/
+*.log
+
+# After Effects / Premiere project files and auto-saves from local tests
+*.aep
+*.aep.bak
+*.prproj
+Adobe After Effects Auto-Save/
+Adobe Premiere Pro Auto-Save/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

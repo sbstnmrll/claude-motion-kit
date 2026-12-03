@@ -18,7 +18,7 @@ Fecha: <YYYY-MM-DD> · Proyecto: `<carpeta del proyecto>`
 | | |
 |---|---|
 | Master aprobado | `<ruta exacta>` ← **el archivo, no "la v14"** |
-| Huella medida | `<WxH>`, `<fps>` fps, `<n>` frames, `<dur>` s, `<LUFS>` LUFS, TP `<tp>` dBTP |
+| Medidas del archivo | `<WxH>`, `<fps>` fps, `<n>` frames, `<dur>` s, `<LUFS>` LUFS, TP `<tp>` dBTP |
 | Cómo se midió | `verify-delivery.sh <archivo> --size … --fps … --lufs … --tp …` |
 | Rondas hasta aprobación | `<n>` (`v1` … `v<n>`) |
 | Desde | board `<fileKey>` / `<nodo>` · brief `<ruta>` |
