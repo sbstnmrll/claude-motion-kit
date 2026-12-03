@@ -19,7 +19,7 @@ Sigue [`docs/instalacion.md`](docs/instalacion.md) en este orden y **verifica ca
 
 Si algo falla: `node dist/index.js --doctor` y [`docs/problemas-conocidos.md`](docs/problemas-conocidos.md). No adivines.
 
-**No hagas:** instalar el puente con AE abierto; usar `--install-cep --unsigned` en AE 2026; tocar Safe Mode si AE ofrece "Crash Repair Options" (el botón es Continue); subir `.env*` o `*.p12` al repo.
+**No hagas:** instalar el puente con AE abierto; usar `--install-cep --unsigned` en AE 2026; tocar Safe Mode si AE ofrece "Crash Repair Options" (el botón es Continue); subir `.env*`, `*.p12` ni `ZXPSignCmd` al repo (la herramienta de Adobe se descarga aparte; ver `docs/instalacion.md`).
 
 ## Usar
 

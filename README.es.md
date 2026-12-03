@@ -1,5 +1,7 @@
 # Claude Motion Kit
 
+[English](README.md) · **Español**
+
 Conecta **tu Claude** con **tu After Effects** (y con Premiere Pro, Figma y HyperFrames) para hacer motion graphics conversando: armar comps y capas, animar con easing correcto, ver los frames renderizados, renderizar en segundo plano y entregar a Premiere. Más el conocimiento de cómo trabajamos así: workflows, números de motion, errores conocidos y lo que todavía no funciona.
 
 No depende de ninguna marca. Los colores, fuentes y formatos de la tuya van en un archivo `brand.json`.
@@ -19,13 +21,17 @@ No depende de ninguna marca. Los colores, fuentes y formatos de la tuya van en u
 
 1. Clona el repo en una ruta estable (la configuración de Claude va a apuntar ahí):
    ```bash
-   git clone <url-de-este-repo> claude-motion-kit
+   git clone https://github.com/sbstnmrll/claude-motion-kit.git
    ```
 2. Cierra After Effects y Premiere por completo.
 3. Abre **Claude Code dentro de la carpeta** y pídele: *"Instala el kit"*. El [`CLAUDE.md`](CLAUDE.md) le dice el orden y cómo verificar cada paso. Si prefieres hacerlo a mano: [`docs/instalacion.md`](docs/instalacion.md).
 4. Abre After Effects y pídele a Claude: *"Llama ae_status, crea una comp de prueba con un texto y enséñame el frame."*
 
 Requisitos: macOS o Windows, After Effects 2025/2026, Node 20.19+, ffmpeg. Opcionales: Premiere Pro 2025/2026, Figma de escritorio, HyperFrames.
+
+`ZXPSignCmd` (la herramienta de firma de Adobe) no viene en el repo: solo hace falta si modificas el puente CEP, y se descarga de [Adobe-CEP/CEP-Resources](https://github.com/Adobe-CEP/CEP-Resources) (carpeta `ZXPSignCMD`). Detalle en [`docs/instalacion.md`](docs/instalacion.md#la-firma-del-puente-léelo-si-usas-ae-2026).
+
+**Limitaciones conocidas:** el `.zxp` incluido está firmado en macOS y no se ha probado en Windows (si falla la firma, vuelve a firmarlo en esa máquina); `ae_dialogs` solo existe en Windows; el transporte alternativo sin CEP no está probado en vivo en Mac. Lista completa en [`docs/problemas-conocidos.md`](docs/problemas-conocidos.md).
 
 ## Cómo funciona
 
