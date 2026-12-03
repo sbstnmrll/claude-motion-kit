@@ -1,0 +1,60 @@
+{
+  "name": "Example brand",
+  "description": "Brand profile for the motion_* tools. Copy to ~/.ae-mcp/brand.json (or point AE_MCP_BRAND_FILE at it) and change what you need.",
+  "notes": [
+    "Every key is optional: whatever you leave out falls back to the built-in neutral default (objects merge, arrays replace).",
+    "Colors are hex (#RRGGBB). Each surface color has a matching text color: accent/accentText, secondary/secondaryText, tertiary/tertiaryText, background/text.",
+    "Fonts are PostScript names. Arial ships with macOS and Windows; replace it with your own (ae_text action=fonts lists what After Effects has installed).",
+    "formats: add your own keys (letters, digits, _) with width, height, fps and safeMargin; motion_comp format=<key> picks one.",
+    "durations are seconds; typeScale sizes are px at 1080 height (tools scale by comp height / 1080).",
+    "patterns.*.ease accepts any name from motion://tokens/easings (e.g. power3_out, ease_out_expo, house.snappy).",
+    "rules are appended to the generic rules in motion_tokens; write the ones your brand needs.",
+    "The server re-reads this file when it changes; ae-mcp --doctor reports whether it is valid."
+  ],
+  "colors": {
+    "accent": "#FFD400",
+    "accentText": "#000000",
+    "secondary": "#4C5BD4",
+    "secondaryText": "#FFFFFF",
+    "tertiary": "#E9E6DF",
+    "tertiaryText": "#0A0A0B",
+    "background": "#0A0A0B",
+    "text": "#FFFFFF",
+    "danger": "#D64040",
+    "success": "#0F8960",
+    "warning": "#CE9117"
+  },
+  "fonts": {
+    "body": "ArialMT",
+    "heading": "Arial-BoldMT",
+    "fallback": "ArialMT"
+  },
+  "formats": {
+    "h1080p30": { "width": 1920, "height": 1080, "fps": 30, "safeMargin": 86 },
+    "v1080x1920p60": { "width": 1080, "height": 1920, "fps": 60, "safeMargin": 72 },
+    "v1080x1920p30": { "width": 1080, "height": 1920, "fps": 30, "safeMargin": 72 }
+  },
+  "durations": { "xs": 0.16, "sm": 0.2, "md": 0.32, "lg": 0.5, "xl": 0.85 },
+  "typeScale": {
+    "title_l": { "size": 96, "leading": 100, "tracking": -20 },
+    "title_m": { "size": 64, "leading": 70, "tracking": -10 },
+    "title_s": { "size": 44, "leading": 50, "tracking": 0 },
+    "body_l": { "size": 32, "leading": 40, "tracking": 0 },
+    "body_m": { "size": 28, "leading": 40, "tracking": 0 },
+    "label": { "size": 19, "leading": 24, "tracking": 20 },
+    "caption": { "size": 28, "leading": 40, "tracking": 0 }
+  },
+  "patterns": {
+    "confirmed_entry": { "description": "Opacity 0→1 plus Y +18px→0 (transforms and opacity only)", "duration": 0.32, "ease": "power3_out", "risePx": 18 },
+    "confirmed_exit": { "description": "Opacity 1→0 plus Y 0→-12px", "duration": 0.2, "ease": "power2_in_out", "risePx": -12 },
+    "card_travel": { "description": "Card slides +630px in X", "duration": 0.85, "ease": "power3_in_out", "travelPx": 630 },
+    "zoom_punch": { "description": "Scale 1→1.09→1 (zoom-cut)", "duration": 0.33, "ease": "snappy", "peakScale": 109 },
+    "letter_stagger": { "description": "Letters appear left to right", "perLetter": 0.032, "duration": 0.32, "ease": "power3_out" },
+    "word_reveal": { "description": "Word appears 0.16s after onset, 0.2s fade to 95% opacity", "latency": 0.16, "fade": 0.2, "opacity": 95 },
+    "push_25d": { "description": "2.5D push on stills 4.5-6% over the shot, pre-scaled 2x for subpixel motion", "amountPct": [4.5, 6], "preScale": 2 }
+  },
+  "rules": [
+    "Text on the accent yellow is always black (accentText).",
+    "Replace this list with your brand's own rules; they are shown to Claude next to the generic ones."
+  ]
+}

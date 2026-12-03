@@ -1,0 +1,28 @@
+{
+  "name": "corner_pin_from_json",
+  "description": "Bake a per-frame 4-corner track into Corner Pin keyframes on a layer. The JSON file is {fps, corners: [[TL, TR, BR, BL], ...]} with one entry per frame, each corner [x, y] in comp pixels; values are converted from comp to layer space (assumes an unparented, unrotated, unscaled layer). The layer must already have a Corner Pin effect; existing expressions on the four pins are removed.",
+  "jsx": "var comp = __comp(params.comp);\nvar L = __layer(comp, params.layer);\nvar f = new File(params.json_path);\nif (!f.exists) return __error(\"file not found: \" + params.json_path);\nf.encoding = \"UTF-8\"; f.open(\"r\"); var d = JSON.parse(f.read()); f.close();\nvar fx = L.property(\"ADBE Effect Parade\").property(\"ADBE Corner Pin\");\nif (!fx) return __error(\"the layer has no Corner Pin effect\");\nvar pos = L.property(\"ADBE Transform Group\").property(\"ADBE Position\").value;\nvar anc = L.property(\"ADBE Transform Group\").property(\"ADBE Anchor Point\").value;\nvar map = [[1, 0], [2, 1], [3, 3], [4, 2]];\nvar n = d.corners.length;\nfor (var m = 0; m < 4; m++) {\n  var p = fx.property(\"ADBE Corner Pin-000\" + map[m][0]);\n  if (p.canSetExpression) p.expression = \"\";\n  while (p.numKeys > 0) p.removeKey(1);\n  var times = [], vals = [];\n  for (var i = 0; i < n; i++) {\n    var c = d.corners[i][map[m][1]];\n    times.push(i / d.fps);\n    vals.push([c[0] - pos[0] + anc[0], c[1] - pos[1] + anc[1]]);\n  }\n  p.setValuesAtTimes(times, vals);\n  for (var k = 1; k <= p.numKeys; k++) p.setInterpolationTypeAtKey(k, KeyframeInterpolationType.LINEAR);\n}\nreturn __result({frames: n, first: fx.property(\"ADBE Corner Pin-0001\").keyValue(1)});",
+  "params": {
+    "comp": {
+      "type": "string",
+      "description": "comp name",
+      "required": true
+    },
+    "layer": {
+      "type": "string",
+      "description": "layer name",
+      "required": true
+    },
+    "json_path": {
+      "type": "string",
+      "description": "absolute path of the track JSON",
+      "required": true
+    }
+  },
+  "tags": [
+    "tracking",
+    "corner-pin"
+  ],
+  "hash": "33488eeb19dd681f",
+  "promoted": true
+}

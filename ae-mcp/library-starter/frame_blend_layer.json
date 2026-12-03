@@ -1,0 +1,28 @@
+{
+  "name": "frame_blend_layer",
+  "description": "Turn on frame blending in the comp and set a layer to Pixel Motion (or Frame Mix with mode=\"mix\"), for slow motion without stutter in aerender renders.",
+  "jsx": "var c = __comp(params.comp); var l = __layer(c, params.layer);\nc.frameBlending = true;\nl.frameBlendingType = (params.mode === \"mix\") ? FrameBlendingType.FRAME_MIX : FrameBlendingType.PIXEL_MOTION;\nreturn __result({comp: c.name, compFrameBlending: c.frameBlending, layer: l.name, type: String(l.frameBlendingType)});",
+  "params": {
+    "comp": {
+      "type": "string",
+      "description": "comp name",
+      "required": true
+    },
+    "layer": {
+      "type": "string",
+      "description": "layer name",
+      "required": true
+    },
+    "mode": {
+      "type": "string",
+      "description": "\"pixel\" (Pixel Motion, default) or \"mix\" (Frame Mix)",
+      "default": "pixel"
+    }
+  },
+  "tags": [
+    "timing",
+    "slowmo"
+  ],
+  "hash": "ccaa0b0c3d24df10",
+  "promoted": true
+}

@@ -1,0 +1,22 @@
+{
+  "name": "layers_active_at",
+  "description": "List the layers of a comp that are active at a given time (inside their in/out points), with enabled state, opacity and source time. Read-only; handy for debugging what is on screen.",
+  "jsx": "var c = __comp(params.comp); var t = params.time; var out = [];\nfor (var i = 1; i <= c.numLayers; i++) { var l = c.layer(i);\n  if (l.inPoint <= t && l.outPoint > t) {\n    var op = null; try { op = l.transform.opacity.valueAtTime(t, false); } catch (e) {}\n    out.push({i: i, name: l.name, enabled: l.enabled, opacity: op, srcTime: (l.source ? (t - l.startTime) * 100 / l.stretch : null), inP: l.inPoint, outP: l.outPoint});\n  } }\nreturn __result({time: t, layers: out});",
+  "params": {
+    "comp": {
+      "type": "string",
+      "description": "comp name",
+      "required": true
+    },
+    "time": {
+      "type": "number",
+      "description": "seconds",
+      "required": true
+    }
+  },
+  "tags": [
+    "debug"
+  ],
+  "hash": "d58f4a6e40c68bfd",
+  "promoted": true
+}

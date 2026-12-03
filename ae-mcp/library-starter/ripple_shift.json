@@ -1,0 +1,33 @@
+{
+  "name": "ripple_shift",
+  "description": "Ripple: shift everything that happens from t0 onward by d seconds (negative d pulls it earlier). Layers starting at or after t0: startTime += d. Layers spanning t0: their keys at or after t0 move (hold, linear or bezier, keeping the ease) and outPoint += d. Adjusts the comp duration. Layers named in exclude are untouched.",
+  "jsx": "var c = __comp(params.comp); var t0 = params.t0; var d = params.d; var EPS = 0.0005;\nvar skip = {}; var ex = params.exclude || []; for (var e = 0; e < ex.length; e++) skip[ex[e]] = true;\nvar moved = [], spanned = [];\nfunction moveKeys(prop) {\n  if (prop.propertyType === PropertyType.PROPERTY) {\n    if (!prop.numKeys) return 0;\n    var ks = [];\n    for (var k = 1; k <= prop.numKeys; k++) { var t = prop.keyTime(k); if (t >= t0 - EPS) {\n      ks.push({t: t, v: prop.keyValue(k), ii: prop.keyInInterpolationType(k), oi: prop.keyOutInterpolationType(k),\n        ie: (prop.propertyValueType === PropertyValueType.NO_VALUE) ? null : prop.keyInTemporalEase(k), oe: (prop.propertyValueType === PropertyValueType.NO_VALUE) ? null : prop.keyOutTemporalEase(k)}); } }\n    if (!ks.length) return 0;\n    for (var r = prop.numKeys; r >= 1; r--) { if (prop.keyTime(r) >= t0 - EPS) prop.removeKey(r); }\n    for (var j = 0; j < ks.length; j++) { var idx = prop.addKey(ks[j].t + d); prop.setValueAtKey(idx, ks[j].v);\n      try { prop.setInterpolationTypeAtKey(idx, ks[j].ii, ks[j].oi); if (ks[j].ie && ks[j].ii == KeyframeInterpolationType.BEZIER) prop.setTemporalEaseAtKey(idx, ks[j].ie, ks[j].oe); } catch (x) {} }\n    return ks.length;\n  }\n  var n = 0; for (var i = 1; i <= prop.numProperties; i++) n += moveKeys(prop.property(i)); return n;\n}\n__mutate(\"Ripple\", function () {\n  if (d > 0) c.duration = c.duration + d;\n  for (var i = 1; i <= c.numLayers; i++) { var l = c.layer(i); if (skip[l.name]) continue;\n    if (l.inPoint >= t0 - EPS) { var a = l.inPoint, b = l.outPoint; l.startTime = l.startTime + d; moved.push(l.name); }\n    else if (l.outPoint > t0 + EPS) { var n = moveKeys(l); var o = l.outPoint; l.outPoint = o + d; spanned.push(l.name + \":\" + n); } }\n  if (d < 0) c.duration = c.duration + d;\n});\nreturn __result({moved: moved.length, movedNames: moved, spanned: spanned, duration: c.duration});",
+  "params": {
+    "comp": {
+      "type": "string",
+      "description": "comp name",
+      "required": true
+    },
+    "t0": {
+      "type": "number",
+      "description": "seconds; everything from here on moves",
+      "required": true
+    },
+    "d": {
+      "type": "number",
+      "description": "seconds to shift (negative to pull earlier)",
+      "required": true
+    },
+    "exclude": {
+      "type": "array",
+      "description": "layer names to leave untouched",
+      "default": []
+    }
+  },
+  "tags": [
+    "timing",
+    "ripple"
+  ],
+  "hash": "f48b6a1b3ff3a9ce",
+  "promoted": true
+}

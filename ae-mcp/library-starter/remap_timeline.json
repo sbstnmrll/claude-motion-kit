@@ -1,0 +1,33 @@
+{
+  "name": "remap_timeline",
+  "description": "Re-map a comp to a new edit. segs = [[oldStart, oldEnd, shift], ...] are the old time spans that are kept and how far each one moves. Footage/precomp layers that do not span the whole comp only move their startTime (keys travel with the layer). Other layers: keys inside a kept span move by its shift, keys in removed gaps are deleted (hold keys snap to the next kept span). Full-length layers keep their in point and end at the new duration. Layers left shorter than 0.02 s are removed. Layers named in exclude are untouched.",
+  "jsx": "var c = __comp(params.comp); var S = params.segs; var skip = {}; var ex = params.exclude || [];\nfor (var e = 0; e < ex.length; e++) skip[ex[e]] = true;\nvar EPS = 0.002;\nfunction seg(t) { for (var i = 0; i < S.length; i++) if (t >= S[i][0] - EPS && t < S[i][1] - EPS) return i; return -1; }\nfunction mapIn(t) { var i = seg(t); if (i >= 0) return t + S[i][2]; for (var j = 0; j < S.length; j++) if (S[j][0] > t) return S[j][0] + S[j][2]; return null; }\nfunction mapOut(t) { for (var i = 0; i < S.length; i++) if (t > S[i][0] + EPS && t <= S[i][1] + EPS) return t + S[i][2];\n  var best = null; for (var j = 0; j < S.length; j++) if (S[j][1] <= t) best = S[j][1] + S[j][2]; return best; }\nvar log = [], removed = [];\nfunction remapProp(p) {\n  if (p.propertyType !== PropertyType.PROPERTY) { var n = 0; for (var k = 1; k <= p.numProperties; k++) n += remapProp(p.property(k)); return n; }\n  if (!p.numKeys) return 0;\n  var ks = [];\n  for (var q = 1; q <= p.numKeys; q++) {\n    var t = p.keyTime(q), i = seg(t), nt = null, hold = (p.keyOutInterpolationType(q) == KeyframeInterpolationType.HOLD);\n    if (i >= 0) nt = t + S[i][2]; else if (hold) nt = mapIn(t);\n    if (nt === null) continue;\n    var noVal = (p.propertyValueType === PropertyValueType.NO_VALUE);\n    ks.push({t: nt, v: p.keyValue(q), ii: p.keyInInterpolationType(q), oi: p.keyOutInterpolationType(q),\n      ie: noVal ? null : p.keyInTemporalEase(q), oe: noVal ? null : p.keyOutTemporalEase(q)});\n  }\n  while (p.numKeys > 0) p.removeKey(p.numKeys);\n  var byT = {}, order = [];\n  for (var a = 0; a < ks.length; a++) { var key = ks[a].t.toFixed(4); if (!(key in byT)) order.push(key); byT[key] = ks[a]; }\n  for (var b = 0; b < order.length; b++) { var k2 = byT[order[b]]; var idx = p.addKey(k2.t); p.setValueAtKey(idx, k2.v);\n    try { p.setInterpolationTypeAtKey(idx, k2.ii, k2.oi); if (k2.ie && k2.ii == KeyframeInterpolationType.BEZIER) p.setTemporalEaseAtKey(idx, k2.ie, k2.oe); } catch (x) {} }\n  return order.length;\n}\n__mutate(\"Remap timeline\", function () {\n  var oldDur = c.duration;\n  if (params.duration > c.duration) c.duration = params.duration;\n  var layers = []; for (var i = 1; i <= c.numLayers; i++) layers.push(c.layer(i));\n  for (var L = 0; L < layers.length; L++) { var l = layers[L]; if (skip[l.name]) continue;\n    var oin = l.inPoint, oout = l.outPoint;\n    var full = (oin <= 0.001 && oout >= oldDur - 0.05);\n    var nin = full ? oin : mapIn(oin), nout = full ? params.duration : mapOut(oout);\n    if (nin === null || nout === null || nout - nin < 0.02) { removed.push(l.name); l.remove(); continue; }\n    var isFoot = (l.source instanceof FootageItem || l.source instanceof CompItem) && !(l instanceof TextLayer) && !(l.source && l.source.mainSource instanceof SolidSource);\n    var nk = 0;\n    if (isFoot && !full) { l.startTime = l.startTime + (nin - oin); nk = -1; }\n    else nk = remapProp(l);\n    l.inPoint = nin; l.outPoint = nout;\n    log.push(l.name + \" \" + oin.toFixed(3) + \"-\" + oout.toFixed(3) + \" -> \" + l.inPoint.toFixed(3) + \"-\" + l.outPoint.toFixed(3) + (nk < 0 ? \" (keys travel with layer)\" : \" k\" + nk));\n  }\n  c.duration = params.duration;\n});\nreturn __result({n: log.length, log: log, removed: removed, duration: c.duration});",
+  "params": {
+    "comp": {
+      "type": "string",
+      "description": "comp name",
+      "required": true
+    },
+    "segs": {
+      "type": "array",
+      "description": "[[oldStart, oldEnd, shift], ...] in seconds",
+      "required": true
+    },
+    "duration": {
+      "type": "number",
+      "description": "new comp duration in seconds",
+      "required": true
+    },
+    "exclude": {
+      "type": "array",
+      "description": "layer names to leave untouched",
+      "default": []
+    }
+  },
+  "tags": [
+    "timing",
+    "edit"
+  ],
+  "hash": "85cecd2060da252a",
+  "promoted": true
+}

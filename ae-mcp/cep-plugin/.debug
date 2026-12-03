@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionList>
+  <Extension Id="com.aemcp.bridge.panel">
+    <HostList>
+      <Host Name="AEFT" Port="8092"/>
+    </HostList>
+  </Extension>
+  <Extension Id="com.aemcp.bridge.headless">
+    <HostList>
+      <Host Name="AEFT" Port="8093"/>
+    </HostList>
+  </Extension>
+</ExtensionList>

@@ -1,0 +1,28 @@
+{
+  "name": "copy_layers_to_comp",
+  "description": "Copy layers by name from one comp to another with layer.copyToComp (keeps timing, keyframes, effects and masks). The copies land at the top of the destination comp in the same relative order as in the source. Returns the copied names and the ones not found.",
+  "jsx": "var src = __comp(params.from), dst = __comp(params.to); var names = params.names; var done = [], missing = [];\n__mutate(\"Copy layers\", function () {\n  // bottom to top: each copyToComp inserts at the top, so the source's relative order is kept\n  var found = [];\n  for (var n = 0; n < names.length; n++) { var l = null; try { l = src.layer(names[n]); } catch (e) {} if (l) found.push(l); else missing.push(names[n]); }\n  found.sort(function (a, b) { return b.index - a.index; });\n  for (var i = 0; i < found.length; i++) { found[i].copyToComp(dst); done.push(found[i].name); }\n});\nreturn __result({copied: done, missing: missing, numLayers: dst.numLayers});",
+  "params": {
+    "from": {
+      "type": "string",
+      "description": "source comp name",
+      "required": true
+    },
+    "to": {
+      "type": "string",
+      "description": "destination comp name",
+      "required": true
+    },
+    "names": {
+      "type": "array",
+      "description": "layer names to copy",
+      "required": true
+    }
+  },
+  "tags": [
+    "layers",
+    "edit"
+  ],
+  "hash": "44420e29f1686d02",
+  "promoted": true
+}

@@ -1,0 +1,28 @@
+{
+  "name": "shift_layers_after",
+  "description": "Ripple-insert time: moves every layer whose inPoint >= t0 later by d seconds (startTime += d, keyframes travel with the layer), lengthens the comp by d, and extends layers that ran to the old comp end. Layers that start before t0 and end earlier are untouched.",
+  "jsx": "var comp = __comp(params.comp);\nvar t0 = params.t0, d = params.d, eps = 0.001;\nvar oldDur = comp.duration;\ncomp.duration = oldDur + d;\ncomp.workAreaStart = 0; comp.workAreaDuration = comp.duration;\nvar moved = [], extended = [];\nfor (var i = 1; i <= comp.numLayers; i++) {\n  var L = comp.layer(i);\n  if (L.inPoint >= t0 - eps) {\n    var ip = L.inPoint, op = L.outPoint;\n    L.startTime = L.startTime + d;\n    L.inPoint = ip + d; L.outPoint = op + d;\n    moved.push(L.name);\n  } else if (L.outPoint >= oldDur - 0.02) {\n    L.outPoint = comp.duration;\n    extended.push(L.name);\n  }\n}\nreturn __result({duration: comp.duration, moved: moved.length, extended: extended});",
+  "params": {
+    "comp": {
+      "type": "string",
+      "description": "comp name",
+      "required": true
+    },
+    "t0": {
+      "type": "number",
+      "description": "seconds; layers with inPoint >= t0 move",
+      "required": true
+    },
+    "d": {
+      "type": "number",
+      "description": "seconds to insert (positive)",
+      "required": true
+    }
+  },
+  "tags": [
+    "timing",
+    "ripple"
+  ],
+  "hash": "fe8a7f2ad0633262",
+  "promoted": true
+}

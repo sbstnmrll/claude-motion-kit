@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.log
+.vitest/
+
+# The signed bridge bundle is versioned (AE 2026 rejects unsigned bundles).
+# The private key and its password never are.
+artifacts/*.p12
+tools/ZXPSignCmd*
+
+# Bridge scratch and checkpoints never belong in the repo
+.ae-mcp/
+
+# Windows drops these into the repo when a script writes to a bad absolute path
+ProgramData/
+UsersPublic/
+NVIDIA Corporation/
