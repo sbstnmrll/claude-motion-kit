@@ -12,7 +12,7 @@ type Variant = "accent" | "secondary" | "tertiary" | "dark";
 export function variantColors(v: Variant, colors: Brand["colors"]): { bg: string; fg: string; accent: string } {
   switch (v) {
     case "accent":
-      return { bg: colors.accent, fg: colors.accentText, accent: colors.background };
+      return { bg: colors.accent, fg: colors.accentText, accent: colors.secondary };
     case "secondary":
       return { bg: colors.secondary, fg: colors.secondaryText, accent: colors.accent };
     case "tertiary":

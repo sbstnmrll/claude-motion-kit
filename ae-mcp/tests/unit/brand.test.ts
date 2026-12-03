@@ -124,7 +124,7 @@ describe("brand profile", () => {
 
   it("lower-third variants map to color roles, text on each surface uses its text role", () => {
     const c = DEFAULT_BRAND.colors;
-    expect(variantColors("accent", c)).toEqual({ bg: c.accent, fg: c.accentText, accent: c.background });
+    expect(variantColors("accent", c)).toEqual({ bg: c.accent, fg: c.accentText, accent: c.secondary });
     expect(variantColors("secondary", c)).toEqual({ bg: c.secondary, fg: c.secondaryText, accent: c.accent });
     expect(variantColors("tertiary", c)).toEqual({ bg: c.tertiary, fg: c.tertiaryText, accent: c.secondary });
     expect(variantColors("dark", c)).toEqual({ bg: c.background, fg: c.text, accent: c.accent });
